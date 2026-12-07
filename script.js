@@ -91,7 +91,42 @@ document.querySelectorAll("main section:not(.hero)").forEach((section) => {
 });
 const revealObserver = new IntersectionObserver((entries, obs) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) { entry.target.classList.add("in"); obs.unobserve(entry.target); }
+    const isHeading = entry.target.tagName === "H2";
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      if (!isHeading) obs.unobserve(entry.target);   // other items animate once
+    } else if (isHeading) {
+      entry.target.classList.remove("in");            // headings replay every time you scroll back
+    }
   });
 }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 seen.forEach((el) => revealObserver.observe(el));
+
+// 6. Seminars & training: show the first few, "More" reveals the rest
+(function () {
+  const timeline = document.querySelector(".timeline");
+  if (!timeline) return;
+  const LIMIT = 4;
+  const items = [...timeline.querySelectorAll(".timeline-item")];
+  if (items.length <= LIMIT) return;
+
+  const hidden = items.slice(LIMIT);
+  hidden.forEach((el) => el.classList.add("is-hidden"));
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "more-btn";
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = `More (${hidden.length}) ▾`;
+  timeline.after(btn);
+
+  let open = false;
+  btn.addEventListener("click", () => {
+    open = !open;
+    hidden.forEach((el) => el.classList.toggle("is-hidden", !open));
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "Show less ▴" : `More (${hidden.length}) ▾`;
+    timeline.classList.toggle("expanded", open);
+    if (!open) document.getElementById("training").scrollIntoView({ behavior: "smooth" });
+  });
+})();
