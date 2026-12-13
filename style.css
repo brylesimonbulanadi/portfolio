@@ -219,3 +219,11 @@ h2::after { content: none !important; }
 .more-btn { margin-top: 22px; margin-left: 8px; padding: 11px 20px; min-height: 44px; color: #d8f6f7; background: #0b2538; border: 1px solid rgba(138,246,243,.35); border-radius: 9px; font-weight: 700; cursor: pointer; transition: .2s ease; }
 .more-btn:hover, .more-btn:focus-visible { border-color: var(--cyan-light); background: rgba(89,227,232,.12); transform: translateY(-2px); }
 @media (max-width: 760px) { .more-btn { width: 100%; margin-left: 0; } }
+
+/* ===== Designs tabs (Canva / Photoshop) ===== */
+.design-tabs { display: inline-flex; gap: 6px; padding: 5px; margin: 6px 0 20px; background: rgba(4,16,29,.7); border: 1px solid var(--line); border-radius: 999px; }
+.design-tab { min-height: 42px; padding: 8px 22px; border: 0; border-radius: 999px; background: transparent; color: #b4c8d1; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.design-tab:hover { color: var(--cyan-light); }
+.design-tab.active { background: var(--cyan); color: #04202a; box-shadow: 0 6px 18px rgba(89,227,232,.25); }
+.design-panel[hidden] { display: none !important; }
+@media (max-width: 760px) { .design-tabs { display: flex; } .design-tab { flex: 1; } }
