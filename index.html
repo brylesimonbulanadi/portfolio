@@ -143,7 +143,7 @@
       a { text-decoration: none; }
     }
   </style>
-  <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="no-print">
@@ -281,27 +281,52 @@ therapists with safer and more independent mobility.</p>
     
     
     <section id="designs">
-    <div class="container">
-      <p class="kicker">05 / Designs</p><h2>My Canva Designs</h2>
-        <p>Here are some of my creative designs and projects.</p>
-    <div class="card">
-      <div class="design-slider" aria-label="Canva design image slider">
-        <div class="slides" id="design-slides">
-          <div class="slide"><img src="image/design1.jpg" alt="Canva Design 1"></div>
-          <div class="slide"><img src="image/design2.jpg" alt="Canva Design 2"></div>
-          <div class="slide"><img src="image/design3.jpg" alt="Canva Design 3"></div>
-          <div class="slide"><img src="image/design4.jpg" alt="Canva Design 4"></div>
-          <div class="slide"><img src="image/design5.jpg" alt="Canva Design 5"></div>
-          <div class="slide"><img src="image/design6.jpg" alt="Canva Design 6"></div>
-          <div class="slide"><img src="image/design7.jpg" alt="Canva Design 7"></div>
-        </div>
-        <button class="slider-btn prev" id="design-prev" type="button" aria-label="Previous design">&#10094;</button>
-        <button class="slider-btn next" id="design-next" type="button" aria-label="Next design">&#10095;</button>
-      </div>
-      <div class="slider-footer" id="design-dots" aria-label="Choose a design"></div>
-    </div>
+  <div class="container">
+    <p class="kicker">05 / Designs</p><h2>My Designs</h2>
+    <p>Here are some of my creative designs and projects.</p>
+
+    <div class="design-tabs" role="tablist">
+      <button class="design-tab active" type="button" role="tab" aria-selected="true" data-target="panel-canva">Canva</button>
+      <button class="design-tab" type="button" role="tab" aria-selected="false" data-target="panel-photoshop">Photoshop</button>
     </div>
 
+    <div class="design-panel" id="panel-canva">
+      <div class="card">
+        <div class="design-slider" aria-label="Canva design image slider">
+          <div class="slides" id="design-slides">
+            <div class="slide"><img src="image/design1.jpg" alt="Canva Design 1"></div>
+            <div class="slide"><img src="image/design2.jpg" alt="Canva Design 2"></div>
+            <div class="slide"><img src="image/design3.jpg" alt="Canva Design 3"></div>
+            <div class="slide"><img src="image/design4.jpg" alt="Canva Design 4"></div>
+            <div class="slide"><img src="image/design5.jpg" alt="Canva Design 5"></div>
+            <div class="slide"><img src="image/design6.jpg" alt="Canva Design 6"></div>
+            <div class="slide"><img src="image/design7.jpg" alt="Canva Design 7"></div>
+          </div>
+          <button class="slider-btn prev" id="design-prev" type="button" aria-label="Previous design">&#10094;</button>
+          <button class="slider-btn next" id="design-next" type="button" aria-label="Next design">&#10095;</button>
+        </div>
+        <div class="slider-footer" id="design-dots"></div>
+      </div>
+    </div>
+
+    <div class="design-panel" id="panel-photoshop" hidden>
+      <div class="card">
+        <div class="design-slider" aria-label="Photoshop design image slider">
+          <div class="slides" id="ps-slides">
+            <div class="slide"><img src="image/photoshop1.jpg" alt="Enroll Now poster"></div>
+            <div class="slide"><img src="image/photoshop2.jpg" alt="Private Schools portrait"></div>
+            <div class="slide"><img src="image/photoshop3.jpg" alt="Bulanadi typography"></div>
+            <div class="slide"><img src="image/photoshop4.jpg" alt="Doorway scene"></div>
+            <div class="slide"><img src="image/photoshop5.jpg" alt="Phone pop-out effect"></div>
+            <div class="slide"><img src="image/photoshop6.jpg" alt="Text in a chili"></div>
+          </div>
+          <button class="slider-btn prev" id="ps-prev" type="button" aria-label="Previous design">&#10094;</button>
+          <button class="slider-btn next" id="ps-next" type="button" aria-label="Next design">&#10095;</button>
+        </div>
+        <div class="slider-footer" id="ps-dots"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 
